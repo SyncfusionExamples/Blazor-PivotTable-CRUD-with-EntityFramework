@@ -1,22 +1,22 @@
 # 📊 Getting Started — Blazor Pivot Table CRUD with Entity Framework & SQL Server
 
 [![License](https://img.shields.io/badge/license-SEE%20LICENSE-blue.svg)](https://www.syncfusion.com/content/downloads/syncfusion_license.pdf)
-[![.NET 7.0](https://img.shields.io/badge/.NET-7.0-512BD4.svg)](https://dotnet.microsoft.com/)
+[![.NET 10.0](https://img.shields.io/badge/.NET-10.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![Blazor Server](https://img.shields.io/badge/Blazor-Server-blueviolet.svg)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor)
-[![Entity Framework Core](https://img.shields.io/badge/EF%20Core-7.0.5-green.svg)](https://docs.microsoft.com/ef/core/)
-[![Visual Studio 2022](https://img.shields.io/badge/Visual%20Studio-2022-purple.svg)](https://visualstudio.microsoft.com/)
+[![Entity Framework Core](https://img.shields.io/badge/EF%20Core-10.0.15-green.svg)](https://docs.microsoft.com/ef/core/)
+[![Visual Studio 2026](https://img.shields.io/badge/Visual%20Studio-2026-purple.svg)](https://visualstudio.microsoft.com/downloads/)
 
-> 🚀 **Blazor Server quick-start template** demonstrating Syncfusion `PivotTable` with complete **CRUD operations**, **Entity Framework Core**, **SQL Server LocalDB**, and **real-time data synchronization** — includes NORTHWND sample database, layered architecture, and production-ready configuration for enterprise business intelligence applications.
+> 🚀 **Blazor Server quick-start template** demonstrating Syncfusion [`Blazor PivotTable`](https://www.syncfusion.com/blazor-components/blazor-pivot-table) with complete **CRUD operations**, **Entity Framework Core**, **SQL Server LocalDB**, and **real-time data synchronization** — includes NORTHWND sample database, layered architecture, and production-ready configuration for enterprise business intelligence applications.
 
 > **📺 Official Demo:** https://blazor.syncfusion.com/demos/pivot-table/overview?theme=fluent2  
-> **📚 Official Documentation:** https://ej2.syncfusion.com/blazor/documentation/pivot-table/getting-started
+> **📚 Official Documentation:** https://help.syncfusion.com/grid-sdk/blazor/pivot-table/getting-started-with-server-app
 
 ---
 
 ## 📑 Table of Contents
 
 - [🔍 Overview](#-overview)
-- [✨ Key Features](#-key-features)
+- [✨ Features](#-features)
 - [📋 Prerequisites](#-prerequisites)
 - [🧭 Quick Start](#-quick-start)
 - [🗂️ Project Structure](#-project-structure)
@@ -66,7 +66,7 @@ The sample includes:
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
 | Feature | Description | Benefit |
 |---------|-------------|---------|
@@ -87,10 +87,10 @@ The sample includes:
 
 Ensure you have the following installed on your system:
 
-- **Visual Studio 2022** (17.0 or higher) — [Download](https://visualstudio.microsoft.com/downloads/)
+- [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) or [Visual Studio Code](https://code.visualstudio.com/)
   - Workload: ASP.NET and web development
   - Workload: .NET desktop development
-- **.NET SDK 7.0** or higher — [Download](https://dotnet.microsoft.com/download/dotnet/7.0)
+- **.NET SDK 10.0** or higher — [Download](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **SQL Server LocalDB** (included with Visual Studio) — [Standalone Download](https://docs.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb)
 - **Git** (for cloning repository) — [Download](https://git-scm.com/)
 
@@ -118,11 +118,23 @@ git clone https://github.com/SyncfusionExamples/Blazor-PivotTable-CRUD-with-Enti
 cd Blazor-PivotTable-CRUD-with-EntityFramework
 ```
 
-### 2️⃣ Open in Visual Studio 2022
+### 2️⃣ Open in Visual Studio 2026 or Visual Studio Code
 
-1. Navigate to `MyBlazorApp` folder
-2. Open `MyBlazorApp.sln` in Visual Studio 2022
-3. Wait for NuGet package restore to complete automatically
+**Visual Studio 2026**:
+
+* Open the project (`MyBlazorApp.csproj`) file.
+* Restore the NuGet packages.
+
+**Visual Studio Code**:
+
+* Open the repository folder in Visual Studio Code.
+* Open the integrated terminal.
+* Ensure that you are in the repository root directory where the `MyBlazorApp.csproj` file is located.
+* Restore the project dependencies:
+
+```bash
+dotnet restore
+```
 
 ### 3️⃣ Verify Database Connection
 
@@ -135,19 +147,18 @@ optionsBuilder.UseSqlServer(@"Data Source=(LocalDB)\MSSQLLocalDB;
   Integrated Security=True");
 ```
 
-**Note:** The NORTHWND.MDF file must exist in `MyBlazorApp\App_Data\` directory.
+**Note:** The NORTHWND.MDF file must exist in `App_Data\` directory.
 
 ### 4️⃣ Build and Run
 
 #### Using Visual Studio:
 
 1. Press `F5` or click **Debug → Start Debugging**
-2. The browser will automatically open to `https://localhost:7XXX`
+2. The browser will automatically open to `https://localhost:XXXX`
 
 #### Using Command Line:
 
 ```bash
-cd MyBlazorApp\MyBlazorApp
 dotnet build
 dotnet run
 ```
@@ -171,23 +182,26 @@ You should see an interactive pivot table displaying:
 
 ```
 Blazor-PivotTable-CRUD-with-EntityFramework/
-├── MyBlazorApp/
-│   ├── MyBlazorApp.sln              # Visual Studio solution file
-│   └── MyBlazorApp/
-│       ├── MyBlazorApp.csproj       # Project dependencies & configuration
+├── MyBlazorApp.sln                  # Visual Studio solution file
+├── MyBlazorApp.csproj       # Project dependencies & configuration
 │       ├── Program.cs               # Application entry point & service registration
 │       ├── appsettings.json         # Configuration settings
-│       ├── _Imports.razor           # Global Razor component imports
-│       ├── App.razor                # Root Blazor component
+│       │
+│       ├── Components/
+│       │   ├── _Imports.razor       # Global Razor component imports
+│       │   ├── App.razor            # Root HTML document (styles & scripts)
+│       │   ├── Routes.razor         # Router configuration
+│       │   ├── Layout/
+│       │   │   ├── MainLayout.razor # Application layout template
+│       │   │   └── NavMenu.razor    # Navigation menu component
+│       │   └── Pages/
+│       │       ├── Home.razor       # Main pivot table page with CRUD logic
+│       │       ├── HttpClient.razor # Alternative HTTP-based CRUD example
+│       │       ├── Error.razor      # Error handling page
+│       │       └── NotFound.razor   # Not found page
 │       │
 │       ├── App_Data/
 │       │   └── NORTHWND.MDF         # SQL Server LocalDB database file
-│       │
-│       ├── Pages/
-│       │   ├── Index.razor          # Main pivot table page with CRUD logic
-│       │   ├── _Host.cshtml         # Blazor Server host page
-│       │   ├── Error.cshtml         # Error handling page
-│       │   └── HttpClient.razor     # Alternative HTTP-based CRUD example
 │       │
 │       ├── Controllers/
 │       │   └── PivotController.cs   # RESTful API endpoints for CRUD operations
@@ -196,10 +210,6 @@ Blazor-PivotTable-CRUD-with-EntityFramework/
 │       │   ├── Orders.cs            # Entity model for Orders table
 │       │   ├── OrderContext.cs      # EF Core DbContext configuration
 │       │   └── OrderDataAccessLayer.cs  # Data access layer with CRUD methods
-│       │
-│       ├── Shared/
-│       │   ├── MainLayout.razor     # Application layout template
-│       │   └── NavMenu.razor        # Navigation menu component
 │       │
 │       ├── wwwroot/
 │       │   ├── css/                 # Stylesheets & Syncfusion themes
@@ -214,7 +224,7 @@ Blazor-PivotTable-CRUD-with-EntityFramework/
 
 ### Key Files Explained:
 
-- **`Pages/Index.razor`** — Main pivot table component with inline CRUD event handling via `EditCompleted` event
+- **`Components/Pages/Home.razor`** — Main pivot table component with inline CRUD event handling via `EditCompleted` event
 - **`Controllers/PivotController.cs`** — RESTful API with `Get`, `Update`, `Add`, and `Delete` endpoints for HTTP-based operations
 - **`Data/OrderDataAccessLayer.cs`** — Business logic layer with `GetAllOrders()`, `AddOrder()`, `UpdateOrder()`, `DeleteOrder()` methods
 - **`Data/OrderContext.cs`** — Entity Framework DbContext with SQL Server connection configuration
@@ -766,7 +776,7 @@ sqllocaldb create MSSQLLocalDB
 sqllocaldb start MSSQLLocalDB
 
 # Verify NORTHWND.MDF exists in App_Data folder
-dir MyBlazorApp\App_Data\NORTHWND.MDF
+dir App_Data\NORTHWND.MDF
 ```
 
 #### ❌ Error: "The type or namespace name 'Syncfusion' could not be found"
@@ -860,7 +870,7 @@ We welcome contributions! Here's how you can help:
 ```bash
 # Clone repository
 git clone https://github.com/YourUsername/Blazor-PivotTable-CRUD-with-EntityFramework.git
-cd Blazor-PivotTable-CRUD-with-EntityFramework/MyBlazorApp
+cd Blazor-PivotTable-CRUD-with-EntityFramework
 
 # Restore packages
 dotnet restore
@@ -869,7 +879,6 @@ dotnet restore
 dotnet build
 
 # Run application
-cd MyBlazorApp
 dotnet run
 ```
 
