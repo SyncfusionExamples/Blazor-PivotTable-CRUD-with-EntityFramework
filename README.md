@@ -120,7 +120,7 @@ cd Blazor-PivotTable-CRUD-with-EntityFramework
 
 ### 2️⃣ Open in Visual Studio 2022
 
-1. Navigate to `MyBlazorApp` folder
+1. Navigate to the repository root folder
 2. Open `MyBlazorApp.sln` in Visual Studio 2022
 3. Wait for NuGet package restore to complete automatically
 
@@ -147,7 +147,7 @@ optionsBuilder.UseSqlServer(@"Data Source=(LocalDB)\MSSQLLocalDB;
 #### Using Command Line:
 
 ```bash
-cd MyBlazorApp\MyBlazorApp
+cd MyBlazorApp
 dotnet build
 dotnet run
 ```
@@ -171,9 +171,8 @@ You should see an interactive pivot table displaying:
 
 ```
 Blazor-PivotTable-CRUD-with-EntityFramework/
-├── MyBlazorApp/
-│   ├── MyBlazorApp.sln              # Visual Studio solution file
-│   └── MyBlazorApp/
+├── MyBlazorApp.sln                  # Visual Studio solution file
+└── MyBlazorApp/
 │       ├── MyBlazorApp.csproj       # Project dependencies & configuration
 │       ├── Program.cs               # Application entry point & service registration
 │       ├── appsettings.json         # Configuration settings
@@ -861,7 +860,7 @@ We welcome contributions! Here's how you can help:
 ```bash
 # Clone repository
 git clone https://github.com/YourUsername/Blazor-PivotTable-CRUD-with-EntityFramework.git
-cd Blazor-PivotTable-CRUD-with-EntityFramework/MyBlazorApp
+cd Blazor-PivotTable-CRUD-with-EntityFramework
 
 # Restore packages
 dotnet restore
