@@ -4,19 +4,19 @@
 [![.NET 10.0](https://img.shields.io/badge/.NET-10.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![Blazor Server](https://img.shields.io/badge/Blazor-Server-blueviolet.svg)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor)
 [![Entity Framework Core](https://img.shields.io/badge/EF%20Core-10.0.15-green.svg)](https://docs.microsoft.com/ef/core/)
-[![Visual Studio 2022](https://img.shields.io/badge/Visual%20Studio-2022-purple.svg)](https://visualstudio.microsoft.com/)
+[![Visual Studio 2026](https://img.shields.io/badge/Visual%20Studio-2026-purple.svg)](https://visualstudio.microsoft.com/downloads/)
 
-> 🚀 **Blazor Server quick-start template** demonstrating Syncfusion `PivotTable` with complete **CRUD operations**, **Entity Framework Core**, **SQL Server LocalDB**, and **real-time data synchronization** — includes NORTHWND sample database, layered architecture, and production-ready configuration for enterprise business intelligence applications.
+> 🚀 **Blazor Server quick-start template** demonstrating Syncfusion [`Blazor PivotTable`](https://www.syncfusion.com/blazor-components/blazor-pivot-table) with complete **CRUD operations**, **Entity Framework Core**, **SQL Server LocalDB**, and **real-time data synchronization** — includes NORTHWND sample database, layered architecture, and production-ready configuration for enterprise business intelligence applications.
 
 > **📺 Official Demo:** https://blazor.syncfusion.com/demos/pivot-table/overview?theme=fluent2  
-> **📚 Official Documentation:** https://ej2.syncfusion.com/blazor/documentation/pivot-table/getting-started
+> **📚 Official Documentation:** https://help.syncfusion.com/grid-sdk/blazor/pivot-table/getting-started-with-server-app
 
 ---
 
 ## 📑 Table of Contents
 
 - [🔍 Overview](#-overview)
-- [✨ Key Features](#-key-features)
+- [✨ Features](#-features)
 - [📋 Prerequisites](#-prerequisites)
 - [🧭 Quick Start](#-quick-start)
 - [🗂️ Project Structure](#-project-structure)
@@ -66,7 +66,7 @@ The sample includes:
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
 | Feature | Description | Benefit |
 |---------|-------------|---------|
@@ -87,7 +87,7 @@ The sample includes:
 
 Ensure you have the following installed on your system:
 
-- **Visual Studio 2022** (17.0 or higher) — [Download](https://visualstudio.microsoft.com/downloads/)
+- [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) or [Visual Studio Code](https://code.visualstudio.com/)
   - Workload: ASP.NET and web development
   - Workload: .NET desktop development
 - **.NET SDK 10.0** or higher — [Download](https://dotnet.microsoft.com/download/dotnet/10.0)
@@ -118,11 +118,23 @@ git clone https://github.com/SyncfusionExamples/Blazor-PivotTable-CRUD-with-Enti
 cd Blazor-PivotTable-CRUD-with-EntityFramework
 ```
 
-### 2️⃣ Open in Visual Studio 2022
+### 2️⃣ Open in Visual Studio 2026 or Visual Studio Code
 
-1. Navigate to the repository root folder
-2. Open `MyBlazorApp.sln` in Visual Studio 2022
-3. Wait for NuGet package restore to complete automatically
+**Visual Studio 2026**:
+
+* Open the project (`MyBlazorApp.csproj`) file.
+* Restore the NuGet packages.
+
+**Visual Studio Code**:
+
+* Open the repository folder in Visual Studio Code.
+* Open the integrated terminal.
+* Ensure that you are in the repository root directory where the `MyBlazorApp.csproj` file is located.
+* Restore the project dependencies:
+
+```bash
+dotnet restore
+```
 
 ### 3️⃣ Verify Database Connection
 
@@ -142,7 +154,7 @@ optionsBuilder.UseSqlServer(@"Data Source=(LocalDB)\MSSQLLocalDB;
 #### Using Visual Studio:
 
 1. Press `F5` or click **Debug → Start Debugging**
-2. The browser will automatically open to `https://localhost:7XXX`
+2. The browser will automatically open to `https://localhost:XXXX`
 
 #### Using Command Line:
 
