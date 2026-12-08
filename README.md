@@ -135,7 +135,7 @@ optionsBuilder.UseSqlServer(@"Data Source=(LocalDB)\MSSQLLocalDB;
   Integrated Security=True");
 ```
 
-**Note:** The NORTHWND.MDF file must exist in `MyBlazorApp\App_Data\` directory.
+**Note:** The NORTHWND.MDF file must exist in `App_Data\` directory.
 
 ### 4️⃣ Build and Run
 
@@ -147,7 +147,6 @@ optionsBuilder.UseSqlServer(@"Data Source=(LocalDB)\MSSQLLocalDB;
 #### Using Command Line:
 
 ```bash
-cd MyBlazorApp
 dotnet build
 dotnet run
 ```
@@ -172,8 +171,7 @@ You should see an interactive pivot table displaying:
 ```
 Blazor-PivotTable-CRUD-with-EntityFramework/
 ├── MyBlazorApp.sln                  # Visual Studio solution file
-└── MyBlazorApp/
-│       ├── MyBlazorApp.csproj       # Project dependencies & configuration
+├── MyBlazorApp.csproj       # Project dependencies & configuration
 │       ├── Program.cs               # Application entry point & service registration
 │       ├── appsettings.json         # Configuration settings
 │       │
@@ -766,7 +764,7 @@ sqllocaldb create MSSQLLocalDB
 sqllocaldb start MSSQLLocalDB
 
 # Verify NORTHWND.MDF exists in App_Data folder
-dir MyBlazorApp\App_Data\NORTHWND.MDF
+dir App_Data\NORTHWND.MDF
 ```
 
 #### ❌ Error: "The type or namespace name 'Syncfusion' could not be found"
@@ -869,7 +867,6 @@ dotnet restore
 dotnet build
 
 # Run application
-cd MyBlazorApp
 dotnet run
 ```
 
