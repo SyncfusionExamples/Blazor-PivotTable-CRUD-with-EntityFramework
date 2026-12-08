@@ -1,9 +1,9 @@
 # 📊 Getting Started — Blazor Pivot Table CRUD with Entity Framework & SQL Server
 
 [![License](https://img.shields.io/badge/license-SEE%20LICENSE-blue.svg)](https://www.syncfusion.com/content/downloads/syncfusion_license.pdf)
-[![.NET 7.0](https://img.shields.io/badge/.NET-7.0-512BD4.svg)](https://dotnet.microsoft.com/)
+[![.NET 10.0](https://img.shields.io/badge/.NET-10.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![Blazor Server](https://img.shields.io/badge/Blazor-Server-blueviolet.svg)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor)
-[![Entity Framework Core](https://img.shields.io/badge/EF%20Core-7.0.5-green.svg)](https://docs.microsoft.com/ef/core/)
+[![Entity Framework Core](https://img.shields.io/badge/EF%20Core-10.0.15-green.svg)](https://docs.microsoft.com/ef/core/)
 [![Visual Studio 2022](https://img.shields.io/badge/Visual%20Studio-2022-purple.svg)](https://visualstudio.microsoft.com/)
 
 > 🚀 **Blazor Server quick-start template** demonstrating Syncfusion `PivotTable` with complete **CRUD operations**, **Entity Framework Core**, **SQL Server LocalDB**, and **real-time data synchronization** — includes NORTHWND sample database, layered architecture, and production-ready configuration for enterprise business intelligence applications.
@@ -90,7 +90,7 @@ Ensure you have the following installed on your system:
 - **Visual Studio 2022** (17.0 or higher) — [Download](https://visualstudio.microsoft.com/downloads/)
   - Workload: ASP.NET and web development
   - Workload: .NET desktop development
-- **.NET SDK 7.0** or higher — [Download](https://dotnet.microsoft.com/download/dotnet/7.0)
+- **.NET SDK 10.0** or higher — [Download](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **SQL Server LocalDB** (included with Visual Studio) — [Standalone Download](https://docs.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb)
 - **Git** (for cloning repository) — [Download](https://git-scm.com/)
 
@@ -177,17 +177,22 @@ Blazor-PivotTable-CRUD-with-EntityFramework/
 │       ├── MyBlazorApp.csproj       # Project dependencies & configuration
 │       ├── Program.cs               # Application entry point & service registration
 │       ├── appsettings.json         # Configuration settings
-│       ├── _Imports.razor           # Global Razor component imports
-│       ├── App.razor                # Root Blazor component
+│       │
+│       ├── Components/
+│       │   ├── _Imports.razor       # Global Razor component imports
+│       │   ├── App.razor            # Root HTML document (styles & scripts)
+│       │   ├── Routes.razor         # Router configuration
+│       │   ├── Layout/
+│       │   │   ├── MainLayout.razor # Application layout template
+│       │   │   └── NavMenu.razor    # Navigation menu component
+│       │   └── Pages/
+│       │       ├── Home.razor       # Main pivot table page with CRUD logic
+│       │       ├── HttpClient.razor # Alternative HTTP-based CRUD example
+│       │       ├── Error.razor      # Error handling page
+│       │       └── NotFound.razor   # Not found page
 │       │
 │       ├── App_Data/
 │       │   └── NORTHWND.MDF         # SQL Server LocalDB database file
-│       │
-│       ├── Pages/
-│       │   ├── Index.razor          # Main pivot table page with CRUD logic
-│       │   ├── _Host.cshtml         # Blazor Server host page
-│       │   ├── Error.cshtml         # Error handling page
-│       │   └── HttpClient.razor     # Alternative HTTP-based CRUD example
 │       │
 │       ├── Controllers/
 │       │   └── PivotController.cs   # RESTful API endpoints for CRUD operations
@@ -196,10 +201,6 @@ Blazor-PivotTable-CRUD-with-EntityFramework/
 │       │   ├── Orders.cs            # Entity model for Orders table
 │       │   ├── OrderContext.cs      # EF Core DbContext configuration
 │       │   └── OrderDataAccessLayer.cs  # Data access layer with CRUD methods
-│       │
-│       ├── Shared/
-│       │   ├── MainLayout.razor     # Application layout template
-│       │   └── NavMenu.razor        # Navigation menu component
 │       │
 │       ├── wwwroot/
 │       │   ├── css/                 # Stylesheets & Syncfusion themes
@@ -214,7 +215,7 @@ Blazor-PivotTable-CRUD-with-EntityFramework/
 
 ### Key Files Explained:
 
-- **`Pages/Index.razor`** — Main pivot table component with inline CRUD event handling via `EditCompleted` event
+- **`Components/Pages/Home.razor`** — Main pivot table component with inline CRUD event handling via `EditCompleted` event
 - **`Controllers/PivotController.cs`** — RESTful API with `Get`, `Update`, `Add`, and `Delete` endpoints for HTTP-based operations
 - **`Data/OrderDataAccessLayer.cs`** — Business logic layer with `GetAllOrders()`, `AddOrder()`, `UpdateOrder()`, `DeleteOrder()` methods
 - **`Data/OrderContext.cs`** — Entity Framework DbContext with SQL Server connection configuration
